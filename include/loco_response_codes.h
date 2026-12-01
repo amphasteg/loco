@@ -1,7 +1,7 @@
 #ifndef LOCO_RESPONSE_CODES
 #define LOCO_RESPONSE_CODES
 
-enum loco_response_code { 
+enum loco_response_code {
   LOCO_SUCCESS = 0,
   ALLOC_ERROR,
   WSA_UNAVAILABLE,
