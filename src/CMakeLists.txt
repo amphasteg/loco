@@ -10,6 +10,7 @@ target_sources(loco
     server_options.h
     loco_string.h
     wsa.h
+    error.h
 )
 
 target_sources(loco
@@ -20,4 +21,7 @@ target_sources(loco
     server.c
     server_options.c
     wsa.c
+    error.c
 )
+
+add_subdirectory(./bignum)

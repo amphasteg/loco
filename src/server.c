@@ -1,4 +1,3 @@
-#include <_stdio.h>
 #include <addrinfo.h>
 #include <errno.h>
 #include <hostname.h>
@@ -12,9 +11,7 @@
 
 int failed_allocating(const char *error_msg) {
   if (error_msg != NULL)
-    fprintf(stderr,
-            "Failure allocating memory for %s.",
-            error_msg);
+    fprintf(stderr, "Failure allocating memory for %s.", error_msg);
 
   fprintf(stderr,
           "Cannot create server "
@@ -37,8 +34,7 @@ int create_server(struct server_options *options,
   if (hints == NULL)
     return failed_allocating("hints");
 
-  address_info =
-      calloc(1, sizeof(struct addrinfo));
+  address_info = calloc(1, sizeof(struct addrinfo));
 
   if (address_info == NULL)
     return failed_allocating("address info");
@@ -55,8 +51,7 @@ int create_server(struct server_options *options,
   set_hints(hints, options->ip_type);
   get_address_info(&address_info, hints);
   server->socket_list = initialize_socket_list();
-  add_listening_sockets(server->socket_list,
-                        address_info);
+  add_listening_sockets(server->socket_list, address_info);
 
   freeaddrinfo(hints);
   freeaddrinfo(address_info);

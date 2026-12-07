@@ -1,4 +1,3 @@
-#include <_stdio.h>
 #include <stdio.h>
 #ifdef _WIN32
 #include <Winsock2.h>
@@ -26,8 +25,7 @@
  * the string, including the null terminator '\0'
  * @return The size of the hostname
  */
-int verify_hostname(const char *hostname,
-                    const int size) {
+int verify_hostname(const char *hostname, const int size) {
   int index = 0;
 
   while (index < size && hostname[index] != '\0')
@@ -36,17 +34,15 @@ int verify_hostname(const char *hostname,
   // If index fits within the container, string
   // was not truncated.
   if (index < size - 1)
-    return index +
-           1; // Return the size of the string
-              // including null char
+    return index + 1; // Return the size of the string
+                      // including null char
   else
     return 0;
 }
 
 struct string *get_hostname() {
   int size = 100;
-  struct string *hostname_str =
-      malloc(sizeof(struct string));
+  struct string *hostname_str = malloc(sizeof(struct string));
   char *hostname = malloc(sizeof(char) * size);
   int hostname_size = 0;
 
@@ -66,7 +62,6 @@ struct string *get_hostname() {
     return NULL;
   }
 
-
   while (hostname_size == 0 && hostname != NULL) {
     int error_code = gethostname(hostname, size);
     if (error_code != 0) {
@@ -78,15 +73,13 @@ struct string *get_hostname() {
       return NULL;
     }
 
-    hostname_size =
-        verify_hostname(hostname, size);
+    hostname_size = verify_hostname(hostname, size);
 
     size += 100;
 
     // This will set hostname to null if fail,
     // this will be caught later if the case
-    hostname =
-        realloc(hostname, sizeof(char) * size);
+    hostname = realloc(hostname, sizeof(char) * size);
   }
 
   if (hostname == NULL || hostname_size == 0) {
@@ -94,8 +87,7 @@ struct string *get_hostname() {
     return NULL;
   }
 
-  hostname = realloc(hostname, sizeof(char) *
-                                   hostname_size);
+  hostname = realloc(hostname, sizeof(char) * hostname_size);
 
   hostname_str->string = hostname;
   hostname_str->string_size = hostname_size;

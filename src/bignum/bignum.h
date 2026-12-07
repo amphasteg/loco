@@ -18,5 +18,4 @@ int big_num_init(struct big_num **num, char *str, unsigned len);
 
 void print_big_num(const struct big_num *num);
 
-int big_num_add_int(struct big_num *num, int number);
 #endif

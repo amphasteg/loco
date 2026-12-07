@@ -1,11 +1,12 @@
 #include "loco_response_codes.h"
+#ifndef WIN32
 #include <sys/errno.h>
+#endif
 #define MOCK_IMPL <server_options.c>
 #include <tests.h>
 
 int server_options_init_success(void) {
-  struct server_options *options =
-      initialize_server_options();
+  struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
 
@@ -16,8 +17,7 @@ int server_options_init_success(void) {
 
 int server_options_malloc_fail(void) {
   set_mock_malloc_errno(ENOMEM);
-  struct server_options *options =
-      initialize_server_options();
+  struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NULL(options);
 
@@ -27,8 +27,7 @@ int server_options_malloc_fail(void) {
 }
 
 int set_ip_type_success(void) {
-  struct server_options *options =
-      initialize_server_options();
+  struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
 
@@ -52,10 +51,8 @@ int set_ip_type_null(void) {
   END_TEST();
 }
 
-int set_ip_type_out_of_range(
-    void) {
-  struct server_options *options =
-      initialize_server_options();
+int set_ip_type_out_of_range(void) {
+  struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
 
