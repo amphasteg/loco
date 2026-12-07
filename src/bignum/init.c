@@ -1,3 +1,4 @@
+#include <bignum/bignum.h>
 #include <ctype.h>
 #include <error.h>
 #include <loco_response_codes.h>
@@ -6,16 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#define MAX_DIGITS 19
-
-struct big_num {
-  unsigned sign : 1; // 0=positive, 1=negative
-  unsigned array_len;
-  /* Guranteed to be 64 bits, can represent 19
-  base 10 digits (9,999,999,999,999,999,999) */
-  unsigned long long *digits;
-};
 
 struct big_num *big_num_alloc(unsigned digits) {
   struct big_num *bignum = malloc(sizeof(struct big_num));
