@@ -3,26 +3,45 @@
 #include <limits.h>
 #include <loco_response_codes.h>
 
+int add_digit(unsigned long long augend,
+              const unsigned long long addend) {
+  unsigned carry = 0;
+  unsigned long long difference = MAX_NUM - addend;
+
+  if (difference <= addend) {
+    difference = addend - difference;
+    augend = difference;
+    carry = 1;
+  } else
+    augend += addend;
+
+  return carry;
+}
+
+int add_with_carry(struct big_num *num, unsigned long long addend) {
+  int carry;
+
+  for (unsigned current_index = num->array_len - 1;
+       (carry = add_digit(num->digits[current_index], addend)) &&
+       current_index >= 0;
+       current_index--)
+    addend = carry;
+
+  return carry;
+}
+
+int positive_addition(struct big_num *num,
+                      const unsigned long long addend) {
+  if (!add_with_carry(num, addend))
+    return LOCO_SUCCESS;
+
+  return LOCO_SUCCESS;
+}
+
 int bignum_add_int(struct big_num *num,
                    const unsigned long long number) {
-  const unsigned long long max = LONG_LONG_MAX;
-  unsigned long long digit_to_add = num->digits[num->array_len - 1];
-  unsigned long long distance_from_max = max - digit_to_add;
-
-  if (distance_from_max < number) {
-    num->digits[num->array_len] += number;
-    return LOCO_SUCCESS;
-  }
-
-  unsigned long long new_digit = distance_from_max - number;
-
-  int err = alloc_digits(num, 1);
-
-  if (err != LOCO_SUCCESS)
-    return err;
-
-  num->digits[num->array_len - 1] = new_digit;
-  num->digits[num->array_len - 2] = max;
+  if (num->sign == POSITIVE)
+    positive_addition(num, number);
 
   return LOCO_SUCCESS;
 }

@@ -1,6 +1,9 @@
 #ifndef BIGNUM
 #define BIGNUM
 #define MAX_DIGITS 19
+#define MAX_NUM 9999999999999999999ULL
+#define POSITIVE 0
+#define NEGATIVE 1
 
 struct big_num {
   unsigned sign : 1; // 0=positive, 1=negative

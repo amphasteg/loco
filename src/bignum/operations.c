@@ -1,3 +1,4 @@
+#include "bignum/bignum.h"
 #include <bignum/operations.h>
 #include <ctype.h>
 #include <error.h>
@@ -24,10 +25,10 @@ unsigned get_start_index(char *str, unsigned len) {
 }
 
 void set_sign(struct big_num *num, const char sign) {
-  num->sign = 0;
+  num->sign = POSITIVE;
 
   if (sign == '-')
-    num->sign = 1;
+    num->sign = NEGATIVE;
 }
 
 void skip_digits(const char *str, const unsigned len,
