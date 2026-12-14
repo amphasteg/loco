@@ -10,8 +10,8 @@
  * Size of the string including null terminator '\0'
  * @var char* string*/
 typedef struct {
-  unsigned string_size;
-  char *string;
+  unsigned size;
+  char *chars;
 } string;
 
 void free_string(string **str);

@@ -11,18 +11,16 @@ void get_message(DWORD error, char **message) {
   DWORD flags;
 
   flags = FORMAT_MESSAGE_ALLOCATE_BUFFER |
-          FORMAT_MESSAGE_FROM_SYSTEM |
-          FORMAT_MESSAGE_IGNORE_INSERTS;
+          FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS;
 
-  DWORD format_error = FormatMessage(
-      flags, NULL, error, LANG_SYSTEM_DEFAULT,
-      (LPSTR)message, 0, NULL);
+  DWORD format_error =
+      FormatMessage(flags, NULL, error, LANG_SYSTEM_DEFAULT,
+                    (LPSTR)message, 0, NULL);
 }
 
-enum loco_response_code initialize_wsa() {
+response_code initialize_wsa() {
   WSADATA wsaData;
-  int wsa_status =
-      WSAStartup(MAKEWORD(2, 2), &wsaData);
+  int wsa_status = WSAStartup(MAKEWORD(2, 2), &wsaData);
 
   if (wsa_status != 0) {
     char *message;
@@ -36,8 +34,7 @@ enum loco_response_code initialize_wsa() {
     return WSA_ERROR;
   }
 
-  if (LOBYTE(wsaData.wVersion) < 2 ||
-      HIBYTE(wsaData.wVersion) < 2) {
+  if (LOBYTE(wsaData.wVersion) < 2 || HIBYTE(wsaData.wVersion) < 2) {
     fputs("Version 2.2 of WinSock is not "
           "available.\n",
           stderr);

@@ -9,7 +9,6 @@ target_sources(loco
   FILE_SET private_headers
   TYPE HEADERS
   FILES
-    struct.h
     operations.h
     bignum.h
 )

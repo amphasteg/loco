@@ -1,5 +1,8 @@
 #ifndef LOCO_TESTING_MOCKS
 #define LOCO_TESTING_MOCKS
+
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <stddef.h>
 
 void set_mock_malloc_errno(int errnum);

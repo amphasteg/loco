@@ -1,5 +1,6 @@
 #ifndef ERROR_SET
 #define ERROR_SET
+#define _CRT_SECURE_NO_WARNINGS
 
 #include <loco_response_codes.h>
 #include <loco_string.h>

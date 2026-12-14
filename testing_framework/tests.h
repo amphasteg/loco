@@ -2,7 +2,7 @@
 #define LOCO_TESTS
 
 #include <loco_response_codes.h>
-#include <string.h>
+#include <string.h> // IWYU pragma: keep - This is needed for the macro strcmp and strlen functions
 #include <testing_functions.h>
 #include <testing_mocks.h>
 
@@ -22,7 +22,7 @@
   if (n == 0)                                                                  \
   return LOCO_FAIL
 
-#define ASSERT_INT_ZERO(n)                                                 \
+#define ASSERT_INT_ZERO(n)                                                     \
   if (n != 0)                                                                  \
   return LOCO_FAIL
 
@@ -34,10 +34,14 @@
   if (p1 != NULL)                                                              \
   return LOCO_FAIL
 
+#define ASSERT_STRING_EQUAL(str1, str2)                                        \
+  if (strcmp(str1, str2) != 0)                                                 \
+  return LOCO_FAIL
+
 #define ADD_TEST(func) add_test(func, #func, strlen(#func), suite)
 
 #define CREATE_SUITE(name)                                                     \
-  struct test_suite *suite = create_test_suite(name, strlen(name))
+  struct test_suite *suite = create_test_suite("" name, strlen("" name))
 
 #define RUN_TESTS() run_tests(suite)
 

@@ -6,8 +6,12 @@ add_library(test_lib
 target_sources(test_lib
 PUBLIC
   FILE_SET HEADERS
+  BASE_DIRS
+    /
+    ../include
   FILES
     tests.h
+    ../include/loco_response_codes.h
 PRIVATE
   FILE_SET private_headers
   TYPE HEADERS

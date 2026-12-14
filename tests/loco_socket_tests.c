@@ -2,18 +2,16 @@
 #define MOCK_IMPL <loco_socket.c>
 #include <tests.h>
 
-int init_list_success(void) {
-  struct listening_sock_list *list =
-      initialize_socket_list();
+response_code init_list_success(void) {
+  struct listening_sock_list *list = initialize_socket_list();
 
   ASSERT_PTR_NOT_NULL(list);
 
   END_TEST();
 }
 
-int increment_list_success(void) {
-  struct listening_sock_list *list =
-      initialize_socket_list();
+response_code increment_list_success(void) {
+  struct listening_sock_list *list = initialize_socket_list();
 
   int success_value = increment_list_size(list);
 
@@ -24,9 +22,8 @@ int increment_list_success(void) {
   END_TEST();
 }
 
-int increment_list_realloc_fail(void) {
-  struct listening_sock_list *list =
-      initialize_socket_list();
+response_code increment_list_realloc_fail(void) {
+  struct listening_sock_list *list = initialize_socket_list();
 
   set_realloc_errno(ENOMEM);
 
@@ -37,7 +34,7 @@ int increment_list_realloc_fail(void) {
   END_TEST();
 }
 
-int increment_list_null_list(void) {
+response_code increment_list_null_list(void) {
   struct listening_sock_list *list = NULL;
 
   int response_value = increment_list_size(list);

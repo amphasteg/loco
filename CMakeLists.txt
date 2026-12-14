@@ -19,6 +19,8 @@ target_sources(loco
       include
     FILES
       include/loco.h
+      include/loco_string.h
+      include/error.h
       include/loco_response_codes.h
 )
 

@@ -9,6 +9,6 @@ struct server {
    * will be set to IPV4
    */
   enum address_type listening_type;
-  struct string *hostname;
+  string *hostname;
   struct listening_sock_list *socket_list;
 };

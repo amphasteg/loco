@@ -1,10 +1,10 @@
+#include "loco_response_codes.h"
 #include <loco.h>
 #include <server_options.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-struct server_options *
-initialize_server_options() {
+struct server_options *initialize_server_options() {
   struct server_options *options =
       malloc(sizeof(struct server_options));
 
@@ -20,9 +20,8 @@ initialize_server_options() {
   return options;
 };
 
-enum loco_response_code
-set_ip_type(struct server_options *options,
-            enum address_type ip_type) {
+response_code set_ip_type(struct server_options *options,
+                          enum address_type ip_type) {
   if (options == NULL) {
     fputs("Passed null sever options when "
           "setting IP type.\n",

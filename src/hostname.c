@@ -1,3 +1,4 @@
+#include <loco_string.h>
 #include <stdio.h>
 #ifdef _WIN32
 #include <Winsock2.h>
@@ -40,9 +41,9 @@ int verify_hostname(const char *hostname, const int size) {
     return 0;
 }
 
-struct string *get_hostname() {
+string *get_hostname() {
   int size = 100;
-  struct string *hostname_str = malloc(sizeof(struct string));
+  string *hostname_str = malloc(sizeof(string));
   char *hostname = malloc(sizeof(char) * size);
   int hostname_size = 0;
 
@@ -89,8 +90,8 @@ struct string *get_hostname() {
 
   hostname = realloc(hostname, sizeof(char) * hostname_size);
 
-  hostname_str->string = hostname;
-  hostname_str->string_size = hostname_size;
+  hostname_str->chars = hostname;
+  hostname_str->size = hostname_size;
 
   return hostname_str;
 }

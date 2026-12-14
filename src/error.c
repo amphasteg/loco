@@ -1,3 +1,5 @@
+
+#include "loco_response_codes.h"
 #include <error.h>
 #include <error_set.h>
 #include <loco_string.h>
@@ -28,8 +30,8 @@ response_code init_err_info_desc(void) {
     return ALLOC_ERROR;
   }
 
-  err_info.desc->string = NULL;
-  err_info.desc->string_size = 0;
+  err_info.desc->chars = NULL;
+  err_info.desc->size = 0;
 
   return LOCO_SUCCESS;
 }
@@ -39,20 +41,20 @@ response_code alloc_error_desc_string(const unsigned len) {
   const unsigned size = len + 1;
   char *new_string;
 
-  if (err_info.desc->string == NULL)
+  if (err_info.desc->chars == NULL)
     new_string = malloc(sizeof(char) * size);
   else
-    new_string = realloc(err_info.desc->string, sizeof(char) * size);
+    new_string = realloc(err_info.desc->chars, sizeof(char) * size);
 
   if (new_string == NULL) {
-    free(err_info.desc->string);
-    err_info.desc->string_size = 0;
+    free(err_info.desc->chars);
+    err_info.desc->size = 0;
     return ALLOC_ERROR;
   }
 
-  err_info.desc->string_size = size;
-  err_info.desc->string = new_string;
-  err_info.desc->string[len] = '\0';
+  err_info.desc->size = size;
+  err_info.desc->chars = new_string;
+  err_info.desc->chars[len] = '\0';
 
   return LOCO_SUCCESS;
 }
@@ -67,7 +69,7 @@ void set_error_desc(const char *desc, const unsigned len,
   if (alloc_error_desc_string(len) != LOCO_SUCCESS)
     return;
 
-  strncpy(err_info.desc->string, desc, len);
+  strncpy(err_info.desc->chars, desc, len);
 }
 
 const string *error_message_from_code(response_code code) {
@@ -97,6 +99,24 @@ const string *error_message_from_code(response_code code) {
 }
 
 const string *get_error_desc(void) {
-  if (err_info.desc != NULL || err_info.desc->string != NULL)
+  string *returned_str = malloc(sizeof(string));
+
+  if (err_info.desc != NULL || err_info.desc->chars != NULL ||
+      returned_str == NULL)
     return error_message_from_code(err_info.error_code);
+
+  returned_str->chars = malloc(err_info.desc->size);
+
+  if (returned_str->chars == NULL) {
+    free(returned_str);
+    return error_message_from_code(err_info.error_code);
+  }
+
+  returned_str->size = err_info.desc->size;
+  strncpy(returned_str->chars, err_info.desc->chars,
+          returned_str->size);
+
+  return returned_str;
 }
+
+response_code get_error_code() { return err_info.error_code; }

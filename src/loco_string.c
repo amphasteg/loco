@@ -1,3 +1,5 @@
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <loco_string.h>
 #include <stdlib.h>
 #include <string.h>
@@ -6,8 +8,8 @@ void free_string(string **str) {
   if (str == NULL || *str == NULL)
     return;
 
-  free((*str)->string);
-  (*str)->string = NULL;
+  free((*str)->chars);
+  (*str)->chars = NULL;
   free(*str);
 }
 
@@ -17,19 +19,23 @@ string *allocate_string(const char *text, const unsigned len) {
   }
 
   string *str = malloc(sizeof(string));
+
+  if (str == NULL)
+    return NULL;
+
   const unsigned size = len + 1;
 
-  str->string = malloc(sizeof(*str->string) * size);
+  str->chars = malloc(sizeof(*str->chars) * size);
 
-  if (str->string == NULL) {
+  if (str->chars == NULL) {
     free_string(&str);
     return NULL;
   }
 
-  str->string[len] = '\0';
+  str->chars[len] = '\0';
 
-  strncpy(str->string, text, len);
-  str->string_size = len;
+  strncpy(str->chars, text, len);
+  str->size = len;
 
   return str;
 }
