@@ -30,12 +30,14 @@ int add_with_carry(struct big_num *num, unsigned long long addend) {
   return carry;
 }
 
-int positive_addition(struct big_num *num,
-                      const unsigned long long addend) {
+void positive_addition(struct big_num *num,
+                       const unsigned long long addend) {
   if (!add_with_carry(num, addend))
-    return LOCO_SUCCESS;
+    loco_errno = LOCO_SUCCESS;
 
-  return LOCO_SUCCESS;
+  alloc_digits(num, 1);
+
+  loco_errno = LOCO_SUCCESS;
 }
 
 int bignum_add_int(struct big_num *num,

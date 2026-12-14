@@ -1,0 +1,14 @@
+#ifndef ERROR_SET
+#define ERROR_SET
+
+#include <loco_response_codes.h>
+#include <loco_string.h>
+
+#define SET_ERROR_DESC(str, error_code)                                        \
+  set_error_desc(str, strlen("" str), error_code)
+int error_and_print_message(const char *error_msg, response_code);
+
+void set_error_desc(const char *desc, const unsigned len,
+                    response_code error_code);
+
+#endif
