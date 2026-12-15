@@ -16,6 +16,8 @@
 #define CREATE_SUITE(name)                                                     \
   struct test_suite *suite = create_test_suite("" name, strlen("" name))
 
+#define SUITE suite
+
 #define RUN_TESTS() run_tests(suite)
 
 #define END_TEST() return LOCO_SUCCESS

@@ -1,3 +1,4 @@
+#include <loco_string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -6,21 +7,12 @@
 #include <testing_mocks.h>
 #include <time.h>
 
-struct test {
-  int name_len;
-  int (*function)(void);
-  char *test_name;
-  struct test *next;
-};
-
-struct test_suite {
-  int name_len;
-  char *suite_name;
-  struct test *test_list;
-};
-
 char *string_dupl(const char *original, size_t n) {
   char *new_string = malloc(n + 1); //+1 for null terminator
+
+  if (new_string == NULL)
+    return new_string;
+
 #ifdef WIN32
   strncpy_s(new_string, n + 1, original, n);
 #else
@@ -35,8 +27,23 @@ struct test_suite *create_test_suite(const char *suite_name,
                                      int name_len) {
   struct test_suite *new_test_suite =
       malloc(sizeof(struct test_suite));
-  new_test_suite->name_len = name_len;
-  new_test_suite->suite_name = string_dupl(suite_name, name_len);
+
+  if (new_test_suite == NULL)
+    return NULL;
+
+  new_test_suite->name = malloc(sizeof(struct string));
+
+  if (new_test_suite->name == NULL) {
+    free(new_test_suite);
+    return NULL;
+  }
+
+  new_test_suite->name->size = 0;
+  new_test_suite->name->chars = string_dupl(suite_name, name_len);
+
+  if (new_test_suite->name->chars != NULL)
+    new_test_suite->name->size = name_len;
+
   new_test_suite->test_list = NULL;
   return new_test_suite;
 }
@@ -167,7 +174,7 @@ int run_tests(struct test_suite *suite) {
     return 1;
   }
 
-  printf("Running tests suite: %s\n", suite->suite_name);
+  printf("Running tests suite: %s\n", suite->name->chars);
 
   for (struct test *unit_test = suite->test_list; unit_test != NULL;
        unit_test = unit_test->next) {
@@ -187,4 +194,8 @@ int run_tests(struct test_suite *suite) {
   }
 
   return print_test_results(test_num, test_successes);
+}
+
+const struct string *get_suite_name(const struct test_suite *suite) {
+  return allocate_string(suite->name->chars, suite->name->size);
 }

@@ -1,11 +1,10 @@
-#include "loco_response_codes.h"
 #include <stdio.h>
 #include <string.h>
 
 #define MOCK_IMPL <hostname.c>
 #include <tests.h>
 
-response_code verify_hostname_test_success(void) {
+enum response_code verify_hostname_test_success(void) {
   char hostname[6] = "TEST\0";
   int ret = verify_hostname(hostname, 6);
 
@@ -16,7 +15,7 @@ response_code verify_hostname_test_success(void) {
   END_TEST();
 }
 
-response_code verify_hostname_test_truncated(void) {
+enum response_code verify_hostname_test_truncated(void) {
   char hostname[5] = "TEST";
   int response = verify_hostname(hostname, 5);
 
@@ -25,7 +24,7 @@ response_code verify_hostname_test_truncated(void) {
   END_TEST();
 }
 
-response_code verify_hostname_test_no_null_terminator(void) {
+enum response_code verify_hostname_test_no_null_terminator(void) {
   char hostname[3] = "TES";
   int res = verify_hostname(hostname, 3);
 
@@ -34,9 +33,9 @@ response_code verify_hostname_test_no_null_terminator(void) {
   END_TEST();
 }
 
-response_code get_hostname_success(void) {
+enum response_code get_hostname_success(void) {
   set_gethostname_mocks(0, "hostname", strlen("hostname"));
-  string *hostname = get_hostname();
+  struct string *hostname = get_hostname();
 
   ASSERT_PTR_NOT_NULL(hostname);
 
@@ -46,25 +45,25 @@ response_code get_hostname_success(void) {
   END_TEST();
 }
 
-response_code get_hostname_malloc_fail(void) {
+enum response_code get_hostname_malloc_fail(void) {
   set_mock_malloc_errno(1);
-  string *hostname = get_hostname();
+  struct string *hostname = get_hostname();
   ASSERT_PTR_NULL(hostname);
 
   free(hostname);
   END_TEST();
 }
 
-response_code get_hostname_gethostname_fails(void) {
+enum response_code get_hostname_gethostname_fails(void) {
   set_gethostname_mocks(1, NULL, 0);
-  string *hostname = get_hostname();
+  struct string *hostname = get_hostname();
   ASSERT_PTR_NULL(hostname);
 
   free(hostname);
   END_TEST();
 }
 
-void run_hostname_test_suite(void) {
+struct test_suite *hostname_suite(void) {
   CREATE_SUITE("Hostname Tests");
 
   ADD_TEST(verify_hostname_test_success);
@@ -74,5 +73,5 @@ void run_hostname_test_suite(void) {
   ADD_TEST(get_hostname_malloc_fail);
   ADD_TEST(get_hostname_gethostname_fails);
 
-  RUN_TESTS();
+  return SUITE;
 }

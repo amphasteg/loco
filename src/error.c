@@ -3,27 +3,19 @@
 #include <error.h>
 #include <error_set.h>
 #include <loco_string.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 struct error_info {
-  string *desc;
-  response_code error_code;
+  struct string *desc;
+  enum response_code error_code;
 } err_info = {NULL, LOCO_SUCCESS};
 
-int error_and_print_message(const char *error_msg,
-                            response_code response_code) {
-  fprintf(stderr, "%s\n", error_msg);
-
-  return response_code;
-}
-
-response_code init_err_info_desc(void) {
+enum response_code init_err_info_desc(void) {
   if (err_info.desc != NULL)
     return LOCO_SUCCESS;
 
-  err_info.desc = malloc(sizeof(string));
+  err_info.desc = malloc(sizeof(struct string));
 
   if (err_info.desc == NULL) {
     free(err_info.desc);
@@ -36,18 +28,18 @@ response_code init_err_info_desc(void) {
   return LOCO_SUCCESS;
 }
 
-response_code alloc_error_desc_string(const unsigned len) {
+enum response_code alloc_error_desc_string(const unsigned len) {
   // Length + 1 to include null terminator
   const unsigned size = len + 1;
   char *new_string;
 
-  if (err_info.desc->chars == NULL)
-    new_string = malloc(sizeof(char) * size);
-  else
-    new_string = realloc(err_info.desc->chars, sizeof(char) * size);
+  new_string = realloc(err_info.desc->chars, sizeof(char) * size);
 
+  /* If realloc fails, we will free it and reset the error message to
+   * avoid grabbing a misleading error. */
   if (new_string == NULL) {
     free(err_info.desc->chars);
+    err_info.desc->chars = NULL;
     err_info.desc->size = 0;
     return ALLOC_ERROR;
   }
@@ -60,7 +52,7 @@ response_code alloc_error_desc_string(const unsigned len) {
 }
 
 void set_error_desc(const char *desc, const unsigned len,
-                    response_code error_code) {
+                    enum response_code error_code) {
   if (init_err_info_desc() != LOCO_SUCCESS)
     return;
 
@@ -72,7 +64,8 @@ void set_error_desc(const char *desc, const unsigned len,
   strncpy(err_info.desc->chars, desc, len);
 }
 
-const string *error_message_from_code(response_code code) {
+const struct string *
+error_message_from_code(enum response_code code) {
   switch (code) {
   LOCO_SUCCESS:
     return ALLOC_STR("The process or function return successfully.");
@@ -98,8 +91,8 @@ const string *error_message_from_code(response_code code) {
   };
 }
 
-const string *get_error_desc(void) {
-  string *returned_str = malloc(sizeof(string));
+const struct string *get_error_desc(void) {
+  struct string *returned_str = malloc(sizeof(struct string));
 
   if (err_info.desc != NULL || err_info.desc->chars != NULL ||
       returned_str == NULL)
@@ -119,4 +112,4 @@ const string *get_error_desc(void) {
   return returned_str;
 }
 
-response_code get_error_code() { return err_info.error_code; }
+enum response_code get_error_code() { return err_info.error_code; }

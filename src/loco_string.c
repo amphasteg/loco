@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void free_string(string **str) {
+void free_string(struct string **str) {
   if (str == NULL || *str == NULL)
     return;
 
@@ -14,12 +14,12 @@ void free_string(string **str) {
   *str = NULL;
 }
 
-string *allocate_string(const char *text, const unsigned len) {
+struct string *allocate_string(const char *text, const unsigned len) {
   if (text == NULL || len < 1) {
     return NULL;
   }
 
-  string *str = malloc(sizeof(string));
+  struct string *str = malloc(sizeof(struct string));
 
   if (str == NULL)
     return NULL;
@@ -39,4 +39,11 @@ string *allocate_string(const char *text, const unsigned len) {
   str->size = len;
 
   return str;
+}
+
+int string_cmp(const struct string *str1, const struct string *str2) {
+  unsigned max_cmp_size =
+      (str1->size >= str2->size) ? str1->size : str2->size;
+
+  return strncmp(str1->chars, str2->chars, max_cmp_size);
 }

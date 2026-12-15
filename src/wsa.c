@@ -18,7 +18,7 @@ void get_message(DWORD error, char **message) {
                     (LPSTR)message, 0, NULL);
 }
 
-response_code initialize_wsa() {
+enum response_code initialize_wsa() {
   WSADATA wsaData;
   int wsa_status = WSAStartup(MAKEWORD(2, 2), &wsaData);
 

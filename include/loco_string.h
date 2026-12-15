@@ -9,13 +9,15 @@
  * @var unsigned string_size
  * Size of the string including null terminator '\0'
  * @var char* string*/
-typedef struct {
+struct string {
   unsigned size;
   char *chars;
-} string;
+};
 
-void free_string(string **str);
+void free_string(struct string **str);
 
-string *allocate_string(const char *text, const unsigned len);
+struct string *allocate_string(const char *text, const unsigned len);
+
+int string_cmp(const struct string *str1, const struct string *str2);
 
 #endif

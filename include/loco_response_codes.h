@@ -2,7 +2,7 @@
 #define LOCO_RESPONSE_CODES
 
 /// Response code of a given action. Similar to those defined by errno.
-typedef enum {
+enum response_code {
   LOCO_SUCCESS = 0, ///< Indicates the successful execution of a function.
   ALLOC_ERROR,      ///< Indiciates a memory allocation error.
   WSA_UNAVAILABLE,  ///< Indicates there was an error caused by WSA being
@@ -12,6 +12,6 @@ typedef enum {
   ENUM_OUT_OF_RANGE, ///< Indicates the user provided a enum out of acceptable
                      ///< range.
   LOCO_FAIL = -1,    ///< Indicates a miscellaneous, nondescript error.
-} response_code;
+};
 
 #endif

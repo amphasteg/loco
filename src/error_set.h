@@ -7,9 +7,10 @@
 
 #define SET_ERROR_DESC(str, error_code)                                        \
   set_error_desc(str, strlen("" str), error_code)
-int error_and_print_message(const char *error_msg, response_code);
+
+int error_and_print_message(const char *error_msg, enum response_code code);
 
 void set_error_desc(const char *desc, const unsigned len,
-                    response_code error_code);
+                    enum response_code error_code);
 
 #endif

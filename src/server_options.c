@@ -20,8 +20,8 @@ struct server_options *initialize_server_options() {
   return options;
 };
 
-response_code set_ip_type(struct server_options *options,
-                          enum address_type ip_type) {
+enum response_code set_ip_type(struct server_options *options,
+                               enum address_type ip_type) {
   if (options == NULL) {
     fputs("Passed null sever options when "
           "setting IP type.\n",

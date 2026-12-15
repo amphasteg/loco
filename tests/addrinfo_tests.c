@@ -7,8 +7,8 @@
 #define MOCK_IMPL <addrinfo.c>
 #include <tests.h>
 
-response_code build_hints_for_tests(struct addrinfo **hints,
-                                    struct addrinfo **info) {
+enum response_code build_hints_for_tests(struct addrinfo **hints,
+                                         struct addrinfo **info) {
   *hints = malloc(sizeof(struct addrinfo));
   *info = malloc(sizeof(struct addrinfo));
 
@@ -24,7 +24,7 @@ response_code build_hints_for_tests(struct addrinfo **hints,
   return 0;
 }
 
-response_code set_hints_success(void) {
+enum response_code set_hints_success(void) {
   struct addrinfo *hints = malloc(sizeof(struct addrinfo));
 
   if (hints == NULL) {
@@ -47,7 +47,7 @@ response_code set_hints_success(void) {
   END_TEST();
 }
 
-response_code set_null_hints(void) {
+enum response_code set_null_hints(void) {
   struct addrinfo *hints = NULL;
 
   set_hints(hints, IP_BOTH);
@@ -56,7 +56,7 @@ response_code set_null_hints(void) {
   END_TEST();
 }
 
-response_code set_hints_enum_out_of_range(void) {
+enum response_code set_hints_enum_out_of_range(void) {
   struct addrinfo *hints = malloc(sizeof(struct addrinfo));
 
   if (hints == NULL) {
@@ -75,7 +75,7 @@ response_code set_hints_enum_out_of_range(void) {
   END_TEST();
 }
 
-response_code get_address_info_success(void) {
+enum response_code get_address_info_success(void) {
 
   struct addrinfo *hints, *address_info;
 
@@ -112,7 +112,7 @@ response_code get_address_info_success(void) {
   END_TEST();
 }
 
-response_code get_address_info_production_success(void) {
+enum response_code get_address_info_production_success(void) {
   struct addrinfo *hints, *address_info;
 
   ASSERT_INT_EQUAL(build_hints_for_tests(&hints, &address_info), 0);
@@ -148,7 +148,7 @@ response_code get_address_info_production_success(void) {
   END_TEST();
 }
 
-response_code get_address_info_fails(void) {
+enum response_code get_address_info_fails(void) {
   struct addrinfo *hints, *address_info;
   int errnumber = 23;
 

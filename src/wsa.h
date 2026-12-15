@@ -3,9 +3,9 @@
 #include <loco_response_codes.h>
 
 /** If on a Windows-based platform, this function will intialize WSA for usage,
-  * otherwise, return success.
+ * otherwise, return success.
  **/
-response_code initialize_wsa();
+enum response_code initialize_wsa();
 void wsa_cleanup();
 
 #endif

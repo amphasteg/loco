@@ -41,9 +41,9 @@ int verify_hostname(const char *hostname, const int size) {
     return 0;
 }
 
-string *get_hostname() {
+struct string *get_hostname() {
   int size = 100;
-  string *hostname_str = malloc(sizeof(string));
+  struct string *hostname_str = malloc(sizeof(struct string));
   char *hostname = malloc(sizeof(char) * size);
   int hostname_size = 0;
 

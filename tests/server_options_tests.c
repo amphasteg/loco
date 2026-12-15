@@ -7,7 +7,7 @@
 #define MOCK_IMPL <server_options.c>
 #include <tests.h>
 
-response_code server_options_init_success(void) {
+enum response_code server_options_init_success(void) {
   struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
@@ -17,7 +17,7 @@ response_code server_options_init_success(void) {
   END_TEST();
 }
 
-response_code server_options_malloc_fail(void) {
+enum response_code server_options_malloc_fail(void) {
   set_mock_malloc_errno(ENOMEM);
   struct server_options *options = initialize_server_options();
 
@@ -28,7 +28,7 @@ response_code server_options_malloc_fail(void) {
   END_TEST();
 }
 
-response_code set_ip_type_success(void) {
+enum response_code set_ip_type_success(void) {
   struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
@@ -41,7 +41,7 @@ response_code set_ip_type_success(void) {
   END_TEST();
 }
 
-response_code set_ip_type_null(void) {
+enum response_code set_ip_type_null(void) {
   struct server_options *options = NULL;
 
   ASSERT_PTR_NULL(options);
@@ -53,7 +53,7 @@ response_code set_ip_type_null(void) {
   END_TEST();
 }
 
-response_code set_ip_type_out_of_range(void) {
+enum response_code set_ip_type_out_of_range(void) {
   struct server_options *options = initialize_server_options();
 
   ASSERT_PTR_NOT_NULL(options);
