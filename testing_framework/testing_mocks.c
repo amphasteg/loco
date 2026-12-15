@@ -13,9 +13,14 @@
 #include <testing_mocks.h>
 
 int mock_malloc_errno = 0;
+unsigned malloc_err_delay = 0;
+
 int mock_realloc_errno = 0;
+
 int mock_getaddrinfo_errno = 0;
+
 char *gethostname_string = NULL;
+
 int gethostname_errno = 0;
 
 void *mock_realloc(void *p, size_t size) {

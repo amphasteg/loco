@@ -51,6 +51,6 @@ void wsa_cleanup() { WSACleanup(); }
 // On non-Windows platforms, these functions do
 // not matter.
 void wsa_cleanup() { return; }
-enum loco_response_code initialize_wsa() { return LOCO_SUCCESS; }
+response_code initialize_wsa() { return LOCO_SUCCESS; }
 
 #endif

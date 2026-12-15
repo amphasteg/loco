@@ -11,6 +11,7 @@ void free_string(string **str) {
   free((*str)->chars);
   (*str)->chars = NULL;
   free(*str);
+  *str = NULL;
 }
 
 string *allocate_string(const char *text, const unsigned len) {
