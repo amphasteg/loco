@@ -4,6 +4,7 @@
 
 #include <loco_response_codes.h>
 #include <loco_string.h>
+#include <string.h> // IWYU pragma: keep - This is needed for SET_ERROR_DESC
 
 #define SET_ERROR_DESC(str, error_code)                                        \
   set_error_desc(str, strlen("" str), error_code)

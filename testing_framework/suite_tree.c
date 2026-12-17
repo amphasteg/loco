@@ -1,4 +1,3 @@
-#include <_stdio.h>
 #include <loco_string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,7 +35,7 @@ void init_next_node(struct suite_node **tree,
 void append_item(struct suite_node **tree,
                  struct test_suite *new_item) {
   if (new_item == NULL) {
-    fputs("Failed tp append to list. Provided null item.\n", stderr);
+    fputs("Failed to append to list. Provided null item.\n", stderr);
     return;
   }
 
