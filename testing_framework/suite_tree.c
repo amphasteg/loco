@@ -1,5 +1,4 @@
 #include <loco_string.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <suite_tree.h>
 #include <testing_functions.h>
@@ -17,9 +16,9 @@ struct suite_node *alloc_node(void) {
   return tree;
 }
 
-void init_next_node(struct suite_node **tree,
+void init_next_node(struct suite_node **root,
                     struct test_suite *new) {
-  struct suite_node **next_node = tree;
+  struct suite_node **next_node = root;
 
   while (*next_node != NULL)
     next_node = (string_cmp((*next_node)->suite->name, new->name) > 0)
@@ -32,14 +31,13 @@ void init_next_node(struct suite_node **tree,
     (*next_node)->suite = new;
 }
 
-void append_item(struct suite_node **tree,
+void append_item(struct suite_node **root,
                  struct test_suite *new_item) {
   if (new_item == NULL) {
-    fputs("Failed to append to list. Provided null item.\n", stderr);
     return;
   }
 
-  init_next_node(tree, new_item);
+  init_next_node(root, new_item);
 
   return;
 }
