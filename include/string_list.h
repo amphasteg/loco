@@ -10,6 +10,6 @@ struct string_list {
 
 enum response_code append_string(struct string_list *list, struct string *str);
 
-enum response_code pop_string(struct string_list *list);
+struct string *pop_string(struct string_list *list);
 
-enum response_code remove_at(struct string_list, size_t index);
+struct string *remove_at(struct string_list *list, size_t index);

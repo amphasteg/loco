@@ -1,70 +1,73 @@
+#include <error_set.h>
+#include <loco_response_codes.h>
 #include <loco_string.h>
+#include <stdint.h>
 #include <stdlib.h>
-#include <suite_tree.h>
-#include <testing_functions.h>
+#include <string_list.h>
 
-struct suite_node *alloc_node(void) {
-  struct suite_node *tree = malloc(sizeof(struct suite_node));
+enum response_code ensure_capacity(struct string_list *list,
+                                   size_t new_size) {
+  if (new_size < list->capacity)
+    return LOCO_SUCCESS;
 
-  if (tree == NULL)
-    return tree;
+  size_t new_capacity = list->capacity == 0
+                            ? sizeof(struct string *) * 4
+                            : list->capacity * 2;
 
-  tree->suite = NULL;
-  tree->left = NULL;
-  tree->right = NULL;
+  struct string **new_strings =
+      realloc(list->strings, sizeof(struct string *) * new_capacity);
 
-  return tree;
+  if (new_strings == NULL)
+    return ALLOC_ERROR;
+
+  list->strings = new_strings;
+  list->capacity = new_capacity;
+
+  return LOCO_SUCCESS;
 }
 
-void init_next_node(struct suite_node **root,
-                    struct test_suite *new) {
-  struct suite_node **next_node = root;
-
-  while (*next_node != NULL)
-    next_node = (string_cmp((*next_node)->suite->name, new->name) > 0)
-                    ? &(*next_node)->right
-                    : &(*next_node)->left;
-
-  *next_node = alloc_node();
-
-  if (*next_node != NULL)
-    (*next_node)->suite = new;
-}
-
-void append_item(struct suite_node **root,
-                 struct test_suite *new_item) {
-  if (new_item == NULL) {
-    return;
+enum response_code append(struct string_list *list,
+                          struct string *str) {
+  if (str == NULL) {
+    return PROVIDED_NULL;
   }
 
-  init_next_node(root, new_item);
+  size_t new_size = list->size + 1;
+
+  enum response_code response = ensure_capacity(list, new_size);
+
+  if (response != LOCO_SUCCESS)
+    return response;
+
+  list->strings[list->size++] = str;
+  return LOCO_SUCCESS;
+}
+
+struct string *pop_string(struct string_list *list) {
+  if (list->size == 0)
+    NULL;
+
+  struct string *popped = list->strings[--list->size];
+
+  return popped;
+}
+
+void shift_left(struct string_list *list, size_t start) {
+  for (int i = start; i < list->size - 1; i++)
+    list->strings[i] = list->strings[i + 1];
 
   return;
 }
 
-const struct suite_node *search_nodes(const struct string *name,
-                                      const struct suite_node *tree) {
-  const struct suite_node *node = tree;
-  while (node != NULL) {
-    unsigned cmp_result = string_cmp(name, node->suite->name);
+struct string *remove_at(struct string_list *list, size_t index) {
+  if (index >= list->size)
+    return NULL;
 
-    if (cmp_result == 0)
-      break;
+  struct string *removed = list->strings[index];
 
-    node = (cmp_result > 0) ? node->right : node->left;
-  }
+  shift_left(list, index);
 
-  return node;
-}
+  list->size--;
 
-struct test_suite *find_suite(const struct suite_node *tree,
-                              const struct string *str) {
-  const struct suite_node *node = search_nodes(str, tree);
-
-  if (node != NULL)
-    return node->suite;
-
-  return NULL;
+  return removed;
 };
-
-void print_suite_names(const struct suite_node *tree) {}
